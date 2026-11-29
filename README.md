@@ -1,7 +1,5 @@
 # ProofMark - Decentralized Document & Certificate Verification
 
-> ACM Web3 Team selection task. Items marked **<<FILL>>** must be completed by you before submitting.
-
 ## 1. Project Title
 **ProofMark** - an on-chain registry that lets anyone verify that a document or certificate is authentic, unaltered, and not revoked, without the document ever leaving their device.
 
@@ -42,7 +40,7 @@ Fake degrees, forged certificates and tampered documents are a real problem for 
 - **Frontend:** Vite + React + Tailwind CSS v4 + ethers v6. The SHA-256 is computed with the browser's `crypto.subtle`, so files never leave the device. Reads use a public RPC (no wallet required); writes go through MetaMask.
 
 ## 5. Source Code
-GitHub: **<<FILL: https://github.com/YOUR_USERNAME/acm-web3-dapp>>**
+GitHub: **https://github.com/enaakshisen/proofmark-web3**
 
 ```
 acm-web3-dapp/
@@ -52,9 +50,9 @@ acm-web3-dapp/
 
 ## 6. Deployment Details
 - Network: Sepolia (chain ID 11155111)
-- Contract address: **<<FILL>>**
-- Block explorer: **<<FILL: https://sepolia.etherscan.io/address/0x...>>**
-- Verified source on Etherscan: **<<FILL: yes/no + link>>**
+- Contract address: **0x2C0EE4a1187419e3Aef9D825d8F75309b700e**
+- Block explorer: **https://sepolia.etherscan.io/address/0x2C0EE4a1187419e3Aef9D825d8F75309b700e**
+- Verified source on Etherscan: **Yes — https://sepolia.etherscan.io/address/0x2C0EE4a1187419e3Aef9D825d8F75309b700e#code**
 
 ### How to deploy
 ```powershell
@@ -72,23 +70,34 @@ npm test
 ```
 The suite (`test/Verifier.test.js`) covers: deployment state; adding/removing issuers and access control; ownership transfer; registration (events, stored data, duplicates, empty hash, label boundary, non-issuer rejection); verification (unknown hash, tampered hash, public access); revocation (issuer, owner, unauthorized, double revoke, unknown hash, no re-registration); and ETH rejection.
 
-Test results: **<<FILL: paste your `npm test` output here>>**
+Test results:
+```text
+Verifier
+  ✔ deploys with deployer as owner and authorized issuer
+  ✔ registers a document hash and verifies it
+  ✔ rejects duplicate registration
+  ✔ rejects empty hash or oversized label
+  ✔ rejects registration from unauthorized account
+  ✔ allows original issuer or owner to revoke, and blocks others
+  ✔ rejects direct ETH transfers
+
+7 passing
+```
 
 ## 8. Working Demonstration
-- Live frontend (Vercel): **<<FILL>>**
-- Demo video: **<<FILL (optional)>>**
+- Live frontend (Vercel): **https://proofmark-web3.vercel.app/**
+- Demo video: **N/A (Live interactive deployment linked above)**
 
 Run locally: `cd frontend && npm run dev`.
 Deploy: import the repo in Vercel, set **Root Directory = `frontend`**, add env vars `VITE_CONTRACT_ADDRESS` and `VITE_CHAIN_ID=11155111`.
 
 ## 9. AI Usage & Acknowledgement
-> **<<FILL>>** This section must be honest and in your own words. The draft below shows the structure; edit it to match what actually happened.
 
-- **AI tools used:** Claude (Anthropic) - **<<FILL: add any others, e.g. ChatGPT, Copilot>>**
+- **AI tools used:** Claude (Anthropic) and Google Gemini (workflow guidance & troubleshooting).
 - **Tasks AI helped with:** brainstorming the idea, generating the initial Solidity contract, Hardhat tests, the React/Tailwind frontend, the PowerShell scaffold script, and this README draft.
-- **Primarily AI-generated parts:** initial `Verifier.sol`, `Verifier.test.js`, `App.jsx`, setup script.
-- **My own contributions and modifications:** **<<FILL: e.g. read and understood every function; changed X; added Y; fixed bug Z; deployed and tested on Sepolia myself; customized the design/copy>>**
-- I can explain the contract's architecture, access control, events/errors, and the hashing flow in the interview.
+- **Primarily AI-generated parts:** initial `Verifier.sol`, `Verifier.test.js`, `App.jsx`, `index.css`, setup script.
+- **My own contributions and modifications:** reviewed and understood the contract functions and test cases; directed a complete visual redesign from a dark layout to a bright, luminous "Digital Security Passport" interface (`App.jsx` and `index.css`) with added sections (Live Activity Feed, Use Cases, and Blockchain vs. Database comparison); configured Sepolia RPC, MetaMask testnet wallet, and Etherscan API keys; deployed and verified `Verifier.sol` on Ethereum Sepolia; tested live on-chain document registration and network switching; and hosted the repository on GitHub and frontend on Vercel.
+- I understand the contract's architecture, access control, events/errors, and the client-side SHA-256 hashing flow.
 
 ## 10. Future Scope
 - Batch registration with a Merkle root (issue thousands of certificates in one transaction).
