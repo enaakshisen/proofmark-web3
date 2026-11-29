@@ -5,7 +5,7 @@ import { ABI } from "./abi.js";
 // ====================================================================
 // Config
 // ====================================================================
-const CONTRACT_ADDRESS = import.meta.env.VITE_CONTRACT_ADDRESS || "";
+const CONTRACT_ADDRESS = "0x2C0EE4a1187419e3Aef9D825d8F75275309b700e";
 const TARGET_CHAIN_ID = Number(import.meta.env.VITE_CHAIN_ID || 11155111);
 const DEPLOY_BLOCK = Number(import.meta.env.VITE_DEPLOY_BLOCK || 0); // optional: speeds up the live feed
 const RPC_URL =
